@@ -1,5 +1,12 @@
 default_provider = "1password"
 
+# Keep resolved secrets in memory so repeated task runs don't each trigger a 1Password
+# (Touch ID) prompt. Refresh after rotating a secret: `fnox get --refresh GITHUB_TOKEN`.
+[daemon]
+enabled = true
+cache_ttl = "1h"     # sliding: each read restarts it
+max_cache_ttl = "8h" # absolute: re-prompt at least once a working day
+
 [providers.1password]
 type = "1password"
 vault = "Private"
