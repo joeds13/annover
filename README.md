@@ -142,7 +142,7 @@ jobs:
 
 ## Development
 
-**Prerequisites:** Rust stable (≥ 1.86), mise.
+**Prerequisites:** Rust stable (≥ 1.88), mise.
 
 ```sh
 git clone https://github.com/joeds13/annover
