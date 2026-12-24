@@ -15,6 +15,11 @@ on:
 permissions:
   contents: read
 
+# Only the latest run of a pull request matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build ${{ matrix.target }}
@@ -25,7 +30,7 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-musl
             artifact: annover
-          - os: ubuntu-latest
+          - os: ubuntu-24.04-arm
             target: aarch64-unknown-linux-musl
             artifact: annover
           - os: macos-latest
@@ -49,20 +54,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y musl-tools
 
-      - name: Install cross (aarch64 musl)
-        if: matrix.target == 'aarch64-unknown-linux-musl'
-        run: cargo install --locked cross
-
       - name: Build
-        run: |
-          if [ "${{ matrix.target }}" = "aarch64-unknown-linux-musl" ]; then
-            cross build --locked --release --target ${{ matrix.target }}
-          else
-            cargo build --locked --release --target ${{ matrix.target }}
-          fi
+        run: cargo build --locked --release --target ${{ matrix.target }}
 
       - name: Smoke test
-        if: matrix.target == 'x86_64-unknown-linux-musl' || matrix.target == 'aarch64-apple-darwin'
+        if: matrix.target != 'x86_64-apple-darwin' # built on Apple Silicon
         run: |
           target/${{ matrix.target }}/release/annover --version
           target/${{ matrix.target }}/release/annover next
