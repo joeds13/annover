@@ -1,0 +1,53 @@
+name: Test action
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - action.yml
+      - .github/workflows/test-action.yml
+  pull_request:
+    paths:
+      - action.yml
+      - .github/workflows/test-action.yml
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # tags
+      - id: annover
+        uses: ./
+        with:
+          dry-run: "true"
+      - name: Check output
+        env:
+          VERSION: ${{ steps.annover.outputs.version }}
+        run: |
+          [ "$VERSION" = "$(annover current)" ]
+          [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]+(-dev[0-9]+)?$ ]]
+          git diff --exit-code
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: annover
+        uses: ./
+        with:
+          repository: ${{ github.repository }}
+          image: ghcr.io/owner/app
+          tag: "2026.1"
+          dry-run: "true"
+      - name: Check output
+        env:
+          VERSION: ${{ steps.annover.outputs.version }}
+        run: |
+          [ "$VERSION" = 2026.1 ]
+          [ -f _annover_gitops/action.yml ]
+          git -C _annover_gitops diff --exit-code
