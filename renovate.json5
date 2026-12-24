@@ -3,8 +3,7 @@
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
-    ":semanticCommits",
-    "customManagers:githubActionsVersions"
+    ":semanticCommits"
   ],
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
