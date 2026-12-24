@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "annover"
-version = "2026.13.0"
+version = "2026.14.0"
 dependencies = [
  "anyhow",
  "clap",
