@@ -145,6 +145,9 @@ fn cmd_bump(args: BumpArgs) -> Result<()> {
     let cwd = std::env::current_dir()?;
     let push = !args.no_push && args.push;
 
+    // Fail on a broken config rather than silently skipping what it asks for.
+    let config = annover::config::AnnoVerConfig::load(&cwd)?;
+
     // Warn about uncommitted changes before doing anything irreversible.
     if !args.dry_run {
         check_working_tree_clean()?;
@@ -161,7 +164,7 @@ fn cmd_bump(args: BumpArgs) -> Result<()> {
         branch.dimmed()
     );
 
-    let project_files = annover::project::detect_all(&cwd);
+    let project_files = annover::project::detect_all(&cwd, &config.images);
     if project_files.is_empty() {
         eprintln!(
             "{} no project files found (Cargo.toml, package.json, pyproject.toml, Chart.yaml, VERSION, kustomization.yaml, *.go)",
