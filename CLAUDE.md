@@ -31,7 +31,7 @@ All logic lives in `src/`:
 - **`git.rs`** — shells out to `git`; detects branch (handles detached HEAD and `GITHUB_HEAD_REF`), reads tags, creates commits/tags, pushes
 - **`github.rs`** — GitHub Releases API via `GITHUB_TOKEN`/`GH_TOKEN`
 - **`gitops.rs`** — updates image tags in YAML files (three patterns: Kustomize `newTag:`, URL `ref=`, inline `image:tag`)
-- **`config.rs`** — loads `.annover.toml` for named deploy targets
+- **`config.rs`** — loads `.annover.toml`: `images` (inline image tags for `bump`) and named deploy targets
 - **`project/`** — `ProjectFile` trait + implementations for Cargo.toml, package.json, pyproject.toml, Chart.yaml, `.annover`/`VERSION`; `detect_all()` finds all present files automatically
 
 ## Key Invariants

@@ -71,6 +71,21 @@ annover deploy --image ghcr.io/owner/app --tag 2026.4 --file apps/myapp/kustomiz
 | `pyproject.toml` | `[project] version` or `[tool.poetry] version` |
 | `Chart.yaml` | `appVersion` |
 | `.annover` / `VERSION` | plain text |
+| Any `.yaml` / `.yml` | inline `image: name:tag`, for [configured images](#inline-image-tags) |
+
+#### Inline image tags
+
+If your Kubernetes manifests set the tag inline rather than through a Kustomize `newTag:`, list the image names in `.annover.toml` in the directory you run annover from:
+
+```toml
+# .annover.toml
+images = [
+  "ghcr.io/owner/app-backend",
+  "ghcr.io/owner/app-frontend",
+]
+```
+
+`annover bump` then sets the tag of each matching `<name>:<tag>` in YAML files at any depth, skipping hidden and gitignored paths. Use the full image name as it appears in the manifest. Any literal tag is replaced, including `latest`, and an `@sha256:` digest after it is removed. Templated tags such as `{{ .Values.tag }}` are left alone.
 
 ### Installation
 
@@ -160,6 +175,7 @@ src/
     npm.rs
     python.rs
     helm.rs
+    inline_image.rs
     plain.rs
 action.yml          composite GitHub Action
 .github/workflows/
