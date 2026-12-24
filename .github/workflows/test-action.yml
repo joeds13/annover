@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# Only the latest run of a pull request matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   bump:
     runs-on: ubuntu-latest
