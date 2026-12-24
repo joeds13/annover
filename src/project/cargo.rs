@@ -14,6 +14,14 @@ impl CargoFile {
     pub fn new(path: PathBuf) -> Self {
         Self { path }
     }
+
+    /// Whether `path` is only a workspace root, with no package to version.
+    pub fn is_virtual(path: &Path) -> bool {
+        std::fs::read_to_string(path)
+            .ok()
+            .and_then(|raw| raw.parse::<toml_edit::DocumentMut>().ok())
+            .is_some_and(|doc| !doc.contains_key("package"))
+    }
 }
 
 impl ProjectFile for CargoFile {

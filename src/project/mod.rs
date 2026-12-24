@@ -89,7 +89,9 @@ pub fn detect_all(dir: &Path, images: &[String]) -> Vec<Box<dyn ProjectFile>> {
         };
 
         match name {
-            "Cargo.toml" => files.push(Box::new(cargo::CargoFile::new(path))),
+            "Cargo.toml" if !cargo::CargoFile::is_virtual(&path) => {
+                files.push(Box::new(cargo::CargoFile::new(path)))
+            }
             "package.json" => files.push(Box::new(npm::NpmFile::new(path))),
             "pyproject.toml" => files.push(Box::new(python::PythonFile::new(path))),
             "Chart.yaml" => files.push(Box::new(helm::HelmFile::new(path))),
@@ -166,6 +168,15 @@ mod tests {
             detect(&files, &["ghcr.io/owner/app", "ghcr.io/owner/web"]),
             ["deploy.yml", "k8s/overlays/prod/eu/deploy.yaml"]
         );
+    }
+
+    #[test]
+    fn skips_virtual_workspace_manifest() {
+        let files = [
+            ("Cargo.toml", "[workspace]\nmembers = [\"a\"]\n"),
+            ("a/Cargo.toml", "[package]\nname = \"a\"\n"),
+        ];
+        assert_eq!(detect(&files, &[]), ["a/Cargo.toml"]);
     }
 
     #[test]
