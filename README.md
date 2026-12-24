@@ -67,6 +67,7 @@ annover deploy --image ghcr.io/owner/app --tag 2026.4 --file apps/myapp/kustomiz
 | File | Field |
 |---|---|
 | `Cargo.toml` | `[package] version` |
+| `Cargo.lock` | the project's own entry |
 | `package.json` | `version` |
 | `pyproject.toml` | `[project] version` or `[tool.poetry] version` |
 | `Chart.yaml` | `appVersion` |

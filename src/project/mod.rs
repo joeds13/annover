@@ -90,7 +90,11 @@ pub fn detect_all(dir: &Path, images: &[String]) -> Vec<Box<dyn ProjectFile>> {
 
         match name {
             "Cargo.toml" if !cargo::CargoFile::is_virtual(&path) => {
-                files.push(Box::new(cargo::CargoFile::new(path)))
+                let lock = cargo::CargoLockFile::find(&path, dir);
+                files.push(Box::new(cargo::CargoFile::new(path)));
+                if let Some(lock) = lock {
+                    files.push(Box::new(lock));
+                }
             }
             "package.json" => files.push(Box::new(npm::NpmFile::new(path))),
             "pyproject.toml" => files.push(Box::new(python::PythonFile::new(path))),
