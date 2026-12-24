@@ -4,13 +4,6 @@ fnox = "latest"
 prek = "latest"
 rust = "stable"
 
-# Secrets are not loaded into the environment: tasks that need them are wrapped in
-# `fnox exec` (cached by the fnox daemon, see .fnox.toml), so 1Password only prompts when
-# such a task runs, not on every prompt/cd.
-
-# Dev environment for working on annover itself.
-# To install annover *into your project*, see the usage section below.
-
 [tasks.build]
 run = "cargo build"
 
