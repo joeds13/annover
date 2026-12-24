@@ -1,37 +1,22 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  // Run from a central Renovate workflow in another repo, whose config also applies
-  // here as the global defaults.
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
-    ":semanticCommits"
+    ":semanticCommits",
+    "customManagers:githubActionsVersions"
   ],
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
-  // Transitive crates only move when the whole lock file is refreshed.
+  "assignees": ["joeds13"],
+  // Merge anything that passes CI. Renovate does the merging, as GitHub's own
+  // auto-merge only waits for checks that branch protection requires.
+  "automerge": true,
+  "platformAutomerge": false,
+  "automergeStrategy": "rebase",
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": false,
+    "automerge": true,
     "schedule": ["* * * * 1"]
-  },
-  "packageRules": [
-    {
-      "description": "Auto-merge minor and patch updates once CI passes",
-      "matchUpdateTypes": ["minor", "patch", "digest"],
-      "automerge": true
-    },
-    {
-      "description": "A minor bump of a 0.x crate can be breaking",
-      "matchManagers": ["cargo"],
-      "matchUpdateTypes": ["minor"],
-      "matchCurrentVersion": "/^[~^=]?0\\./",
-      "automerge": false
-    },
-    {
-      "description": "Hold major updates for manual review",
-      "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
-    }
-  ]
+  }
 }
