@@ -46,7 +46,7 @@ impl AnnoVer {
     }
 
     pub fn current_year() -> u32 {
-        jiff::Zoned::now().year() as u32
+        jiff::ZonedDateTime::now().year() as u32
     }
 
     /// Next release version given the latest release tag on main.

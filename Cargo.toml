@@ -20,7 +20,7 @@ anyhow = "1"
 ignore = "0.4"
 clap = { version = "4", features = ["derive", "env"] }
 colored = "3"
-jiff = "0.2"
+jiff = "1"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
