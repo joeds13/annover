@@ -117,7 +117,7 @@ For a full CD pipeline — bump in the app repo, then update the gitops repo:
 jobs:
   release:
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # tags are needed to compute the next version
 
