@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: annover
+  title: AnnoVer
+  description: Convention-based CalVer versioning CLI
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: joeds13/annover
+spec:
+  type: tool
+  lifecycle: production
+  owner: homelab-admins
+  system: homelab

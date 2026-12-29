@@ -1,0 +1,9 @@
+site_name: AnnoVer
+nav:
+  - Overview: index.md
+plugins:
+  - techdocs-core
+markdown_extensions:
+  # docs/index.md pulls in README.md, so there is one copy of the text
+  - pymdownx.snippets:
+      check_paths: true
