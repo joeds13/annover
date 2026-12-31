@@ -36,7 +36,7 @@ struct BumpArgs {
     message: Option<String>,
 
     /// Push the commit and tag to origin.
-    #[arg(long, default_value_t = true, env = "CI")]
+    #[arg(long, default_value_t = true)]
     push: bool,
 
     /// Skip pushing the commit and tag.
@@ -72,7 +72,7 @@ struct DeployArgs {
     message: Option<String>,
 
     /// Push the commit to origin after updating.
-    #[arg(long, default_value_t = true, env = "CI")]
+    #[arg(long, default_value_t = true)]
     push: bool,
 
     /// Skip pushing.
