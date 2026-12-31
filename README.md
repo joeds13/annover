@@ -112,6 +112,8 @@ cargo install --git https://github.com/joeds13/annover
     token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
+The action installs the annover release it belongs to, so pinning the action to a release's commit pins both. Set `version` to install another one.
+
 For a full CD pipeline — bump in the app repo, then update the gitops repo:
 
 ```yaml

@@ -35,6 +35,7 @@ jobs:
           VERSION: ${{ steps.annover.outputs.version }}
         run: |
           [ "$VERSION" = "$(annover current)" ]
+          grep -qx "version = \"$(annover --version | cut -d' ' -f2)\"" Cargo.toml
           [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]+(-dev[0-9]+)?$ ]]
           git diff --exit-code
 
