@@ -16,7 +16,8 @@ mise run test     # cargo test
 mise run lint     # cargo clippy -- -D warnings
 mise run fmt      # cargo fmt
 mise run check    # prek run --all-files (fmt + lint + test)
-mise run release  # cargo build --release
+mise run build:release  # cargo build --release
+mise run bump     # check, then release the next version from main
 ```
 
 Pre-commit hooks (via prek) enforce fmt, clippy, and tests before every commit.
