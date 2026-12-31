@@ -18,6 +18,12 @@
       "description": "Major versions can need changes, so they wait for a review",
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      "description": "annover moves together everywhere. Its versions are <year>.<number>, so a new year isn't a breaking change",
+      "matchPackageNames": ["joeds13/annover"],
+      "groupName": "annover",
+      "automerge": true
     }
   ],
   "lockFileMaintenance": {
