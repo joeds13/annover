@@ -8,11 +8,18 @@
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
   "assignees": ["joeds13"],
-  // Merge anything that passes CI. Renovate does the merging, as GitHub's own
+  // Merge anything that passes CI, except major versions. Renovate does the merging, as GitHub's own
   // auto-merge only waits for checks that branch protection requires.
   "automerge": true,
   "platformAutomerge": false,
   "automergeStrategy": "rebase",
+  "packageRules": [
+    {
+      "description": "Major versions can need changes, so they wait for a review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
