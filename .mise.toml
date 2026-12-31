@@ -1,6 +1,5 @@
 [tools]
-fnox = "latest"
-"github:joeds13/annover" = "latest"
+"github:joeds13/annover" = "2026.14"
 prek = "latest"
 rust = "stable"
 
@@ -12,9 +11,6 @@ run = "cargo build --release"
 
 [tasks.test]
 run = "cargo test"
-
-[tasks.release]
-run = "fnox exec --if-missing error -- annover bump"
 
 [tasks.run]
 run = "./target/release/annover"
@@ -29,8 +25,21 @@ run = "cargo fmt"
 [tasks.check]
 run = "prek run --all-files"
 
-[tasks.actions-up]
-run = "fnox exec -- npx -y actions-up -y"
+[tasks.bump]
+description = "Release the next version: commits, tags and pushes"
+depends = ["check"]
+# The Release workflow creates the GitHub release once the binaries are built, so
+# that nobody is offered a release with nothing to download.
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+stop() { echo "$1" >&2; exit 1; }
+[ "$(git branch --show-current)" = main ] || stop "Release from main"
+[ -z "$(git status --porcelain)" ] || stop "Commit or remove your changes first"
+git fetch --quiet --tags origin main
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || stop "Push or pull first: main differs from origin"
+annover bump --no-release
+"""
 
 # ── Installing annover in your project ────────────────────────────────────────
 #

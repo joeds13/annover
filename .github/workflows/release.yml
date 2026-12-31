@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - "[0-9][0-9][0-9][0-9].*"
+  # Started by the Bump workflow, or by hand to build a tag again
+  workflow_dispatch:
   # Test the build when something that could break it changes. Nothing is released.
   pull_request:
     paths:
@@ -30,7 +32,7 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-musl
             artifact: annover
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-26.04-arm
             target: aarch64-unknown-linux-musl
             artifact: annover
           - os: macos-latest

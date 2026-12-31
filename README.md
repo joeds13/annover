@@ -101,7 +101,7 @@ images = [
 **Cargo**:
 
 ```sh
-cargo install annover
+cargo install --git https://github.com/joeds13/annover
 ```
 
 ### GitHub Action
@@ -159,6 +159,7 @@ mise run test       # cargo test
 mise run lint       # cargo clippy
 mise run fmt        # cargo fmt
 mise run check      # fmt + lint + test
+mise run bump       # check, then release the next version from main
 ```
 
 ### Project layout
@@ -180,6 +181,7 @@ src/
     plain.rs
 action.yml          composite GitHub Action
 .github/workflows/
+  bump.yml          releases the next version, started by hand
   ci.yml            lint + test on push/PR
   release.yml       cross-compiled binaries published on tag
 ```
