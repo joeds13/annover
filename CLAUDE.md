@@ -41,3 +41,14 @@ All logic lives in `src/`:
 - Dev pre-releases are based on what *would* be the next main version, so feature branches don't collide with each other.
 - `--dry-run` skips all file writes and git operations.
 - GitHub token is optional for `bump` (release silently skipped if absent) but required for `deploy` against a remote gitops repo.
+
+<!-- homelab:start. Copied from docs/app-repo-pointer.md in joeds13/turingpi_talos_cluster: edit it there -->
+
+## Maintainer's guidance
+
+This repo is public: never add details of anyone's own deployment, or a secret.
+
+If you work for the maintainer, read `docs/app-repo-pointer.md` in `joeds13/turingpi_talos_cluster`
+and follow the block for private repos. Everyone else can ignore this section.
+
+<!-- homelab:end -->
